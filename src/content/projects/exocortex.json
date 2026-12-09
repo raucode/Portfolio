@@ -8,9 +8,9 @@
   "stack": ["Rust", "axum", "React", "TypeScript", "PostgreSQL", "MCP"],
   "links": { "github": "", "demo": "https://exocortex.raulabz.online" },
   "media": {
-    "cover": "/project_preview/exocortex-dashboard.jpg",
+    "cover": "/project_preview/exocortex-desktop.webp",
     "kind": "demo",
-    "alt": { "es": "Dashboard de Exocortex", "en": "Exocortex dashboard", "pt": "Dashboard do Exocortex" }
+    "alt": { "es": "Escritorio de Exocortex con paneles de reloj, tareas, memoria y agentes", "en": "Exocortex desktop with clock, tasks, memory and agents panels", "pt": "Escritório do Exocortex com painéis de relógio, tarefas, memória e agentes" }
   },
   "content": {
     "es": {
