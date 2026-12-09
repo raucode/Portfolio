@@ -1,0 +1,47 @@
+{
+  "slug": "exocortex",
+  "featured": false,
+  "visible": true,
+  "includeInCv": false,
+  "order": 3.5,
+  "access": "private",
+  "stack": ["Rust", "axum", "React", "TypeScript", "PostgreSQL", "MCP"],
+  "links": { "github": "", "demo": "" },
+  "media": {
+    "cover": "",
+    "kind": "none",
+    "alt": { "es": "Exocortex", "en": "Exocortex", "pt": "Exocortex" }
+  },
+  "content": {
+    "es": {
+      "title": "Exocortex",
+      "summary": "Estación de trabajo local que reúne archivos, código, agentes de IA, diagramas y mis cuentas de Google, GitHub y WhatsApp.",
+      "description": "Un único binario Rust (axum, tokio) que sirve la API y la interfaz React/TypeScript, con PostgreSQL embebido. Paneles, pestañas y ventanas con editor Monaco, chats con Claude Code, Codex y OpenCode, y un lienzo Excalidraw compartido con los agentes mediante MCP. El backend se migró de Python a Rust con un contrato OpenAPI como fuente de verdad, cliente generado, tests diferenciales, fuzzing con Schemathesis, pruebas de carga y Playwright en CI.",
+      "highlights": [
+        "Migración Python → Rust validada con tests diferenciales",
+        "Contrato OpenAPI, cliente generado y fuzzing en CI",
+        "Agentes de IA y diagramas conectados por MCP"
+      ]
+    },
+    "en": {
+      "title": "Exocortex",
+      "summary": "A local workstation bringing together files, code, AI agents, diagrams and my Google, GitHub and WhatsApp accounts.",
+      "description": "A single Rust binary (axum, tokio) serving the API and the React/TypeScript interface, with embedded PostgreSQL. Panels, tabs and windows with a Monaco editor, chats with Claude Code, Codex and OpenCode, and an Excalidraw canvas shared with agents through MCP. The backend was migrated from Python to Rust with an OpenAPI contract as source of truth, a generated client, differential tests, Schemathesis fuzzing, load tests and Playwright in CI.",
+      "highlights": [
+        "Python → Rust migration verified by differential tests",
+        "OpenAPI contract, generated client and fuzzing in CI",
+        "AI agents and diagrams connected through MCP"
+      ]
+    },
+    "pt": {
+      "title": "Exocortex",
+      "summary": "Estação de trabalho local que reúne arquivos, código, agentes de IA, diagramas e minhas contas do Google, GitHub e WhatsApp.",
+      "description": "Um único binário Rust (axum, tokio) que serve a API e a interface React/TypeScript, com PostgreSQL embarcado. Painéis, abas e janelas com editor Monaco, chats com Claude Code, Codex e OpenCode, e uma tela Excalidraw compartilhada com os agentes via MCP. O backend foi migrado de Python para Rust com um contrato OpenAPI como fonte da verdade, cliente gerado, testes diferenciais, fuzzing com Schemathesis, testes de carga e Playwright na CI.",
+      "highlights": [
+        "Migração Python → Rust validada com testes diferenciais",
+        "Contrato OpenAPI, cliente gerado e fuzzing na CI",
+        "Agentes de IA e diagramas conectados via MCP"
+      ]
+    }
+  }
+}

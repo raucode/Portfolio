@@ -1,0 +1,150 @@
+{
+  "jobs": [
+    {
+      "slug": "vale-do-cerrado",
+      "company": "Vale do Cerrado · CPG Empreendimentos",
+      "location": "Goiânia, GO",
+      "period": { "start": "2026-08", "end": "", "current": true },
+      "stack": ["Elixir", "Phoenix LiveView", "Rust", "React", "PostgreSQL", ".NET", "Active Directory", "GLPI"],
+      "content": {
+        "es": {
+          "role": "Asistente de TI",
+          "context": "Área de Tecnología",
+          "summary": "Promovido internamente al área de TI en agosto de 2026, tras ingresar en la empresa en mayo en otra función. Además de operar la infraestructura de TI, diseñé, desarrollé y puse en producción dos sistemas internos que resuelven necesidades reales de la empresa.",
+          "highlights": [
+            "<b>Sauron</b>, plataforma de operaciones de TI (Elixir, Phoenix LiveView, PostgreSQL y agente Windows en .NET): inventario automático de equipos, tickets por áreas con permisos y trazabilidad, e identidad integrada con Active Directory. Beta en producción.",
+            "<b>Visor de infraestructura</b> (Rust/Actix Web, React, PostgreSQL): inventario de red sobre planos con equipos, cámaras, puertos y cableado entre plantas; integrado con GLPI, con importación/exportación CSV y permisos por rol.",
+            "Ciclo completo de ambos sistemas: levantamiento con las áreas, modelo de datos, API, interfaz, despliegue y mantenimiento.",
+            "Operación de TI: Active Directory, inventario en GLPI, red y soporte a usuarios."
+          ]
+        },
+        "pt": {
+          "role": "Assistente de TI",
+          "context": "Área de Tecnologia",
+          "summary": "Promovido internamente para a área de TI em agosto de 2026, após ingressar na empresa em maio em outra função. Além de operar a infraestrutura de TI, projetei, desenvolvi e coloquei em produção dois sistemas internos que resolvem necessidades reais da empresa.",
+          "highlights": [
+            "<b>Sauron</b>, plataforma de operações de TI (Elixir, Phoenix LiveView, PostgreSQL e agente Windows em .NET): inventário automático de equipamentos, chamados por áreas com permissões e rastreabilidade, e identidade integrada ao Active Directory. Beta em produção.",
+            "<b>Visualizador de infraestrutura</b> (Rust/Actix Web, React, PostgreSQL): inventário de rede sobre plantas com equipamentos, câmeras, portas e cabeamento entre andares; integrado ao GLPI, com importação/exportação CSV e permissões por perfil.",
+            "Ciclo completo dos dois sistemas: levantamento com as áreas, modelo de dados, API, interface, implantação e manutenção.",
+            "Operação de TI: Active Directory, inventário no GLPI, rede e suporte aos usuários."
+          ]
+        },
+        "en": {
+          "role": "IT Assistant",
+          "context": "Technology department",
+          "summary": "Promoted internally into IT in August 2026 after joining the company in May in another role. Besides running IT infrastructure, I designed, built and shipped two internal systems that solve real needs across the company.",
+          "highlights": [
+            "<b>Sauron</b>, an IT operations platform (Elixir, Phoenix LiveView, PostgreSQL and a .NET Windows agent): automatic device inventory, ticketing by department with permissions and audit trail, and Active Directory identity. Beta in production.",
+            "<b>Infrastructure Viewer</b> (Rust/Actix Web, React, PostgreSQL): network inventory on floor plans covering devices, cameras, ports and cabling across floors; integrated with GLPI, with CSV import/export and role-based permissions.",
+            "Owned the full lifecycle of both systems: requirements with each department, data model, API, UI, deployment and maintenance.",
+            "IT operations: Active Directory, GLPI inventory, networking and user support."
+          ]
+        }
+      }
+    },
+    {
+      "slug": "independent",
+      "company": "RDX Entertainment · raulabz.online",
+      "location": "",
+      "period": { "start": "2025-01", "end": "", "current": true },
+      "stack": ["Rust", "axum", "tokio", "React", "TypeScript", "PostgreSQL", "Docker", "Proxmox"],
+      "content": {
+        "es": {
+          "role": "Desarrollador de software independiente",
+          "context": "Productos propios e infraestructura autoalojada",
+          "summary": "Construyo y opero mis propios productos de principio a fin, desplegados en un servidor que configuré y mantengo.",
+          "highlights": [
+            "<b>Exocortex</b>: estación de trabajo local con backend Rust (axum, tokio, PostgreSQL embebido) y frontend React/TypeScript. Migré el backend de Python a Rust validándolo con tests diferenciales, fuzzing del contrato OpenAPI, pruebas de carga y Playwright en CI.",
+            "<b>Second Brain</b>: plataforma autoalojada de proyectos y conocimiento con API Rust, PostgreSQL como fuente de verdad, réplica local con cola de sincronización y operaciones firmadas con Ed25519.",
+            "<b>Servidor propio</b> con Proxmox, Docker, Nginx, Cloudflare Tunnel/Access y monitorización con Zabbix y Grafana, que aloja mis aplicaciones en producción.",
+            "Fundé <b>RDX Entertainment</b>, estudio indie: Hackaton (Rust, React, PostgreSQL, en tres idiomas) y Gardenia Z (Godot)."
+          ]
+        },
+        "pt": {
+          "role": "Desenvolvedor de software independente",
+          "context": "Produtos próprios e infraestrutura auto-hospedada",
+          "summary": "Construo e opero meus próprios produtos de ponta a ponta, implantados em um servidor que configurei e mantenho.",
+          "highlights": [
+            "<b>Exocortex</b>: estação de trabalho local com backend Rust (axum, tokio, PostgreSQL embarcado) e frontend React/TypeScript. Migrei o backend de Python para Rust validando com testes diferenciais, fuzzing do contrato OpenAPI, testes de carga e Playwright na CI.",
+            "<b>Second Brain</b>: plataforma auto-hospedada de projetos e conhecimento com API Rust, PostgreSQL como fonte da verdade, réplica local com fila de sincronização e operações assinadas com Ed25519.",
+            "<b>Servidor próprio</b> com Proxmox, Docker, Nginx, Cloudflare Tunnel/Access e monitoramento com Zabbix e Grafana, hospedando minhas aplicações em produção.",
+            "Fundei o <b>RDX Entertainment</b>, estúdio indie: Hackaton (Rust, React, PostgreSQL, em três idiomas) e Gardenia Z (Godot)."
+          ]
+        },
+        "en": {
+          "role": "Independent software developer",
+          "context": "Own products and self-hosted infrastructure",
+          "summary": "I build and run my own products end to end, deployed on a server I configured and maintain.",
+          "highlights": [
+            "<b>Exocortex</b>: a local workstation with a Rust backend (axum, tokio, embedded PostgreSQL) and a React/TypeScript frontend. Migrated the backend from Python to Rust, verified with differential tests, OpenAPI contract fuzzing, load tests and Playwright in CI.",
+            "<b>Second Brain</b>: a self-hosted projects and knowledge platform with a Rust API, PostgreSQL as source of truth, a local replica with a sync queue and Ed25519-signed operations.",
+            "<b>Own server</b> with Proxmox, Docker, Nginx, Cloudflare Tunnel/Access and Zabbix/Grafana monitoring, hosting my production apps.",
+            "Founded <b>RDX Entertainment</b>, an indie studio: Hackaton (Rust, React, PostgreSQL, in three languages) and Gardenia Z (Godot)."
+          ]
+        }
+      }
+    }
+  ],
+  "skills": {
+    "es": [
+      { "group": "Backend", "items": ["Rust · Actix Web · axum · tokio · SQLx", "Elixir · Phoenix LiveView", ".NET (agentes Windows)", "APIs REST · OpenAPI"] },
+      { "group": "Datos", "items": ["PostgreSQL", "SQLite", "Modelado de datos y migraciones"] },
+      { "group": "Frontend", "items": ["React · TypeScript", "Redux Toolkit · Vite", "Tailwind CSS"] },
+      { "group": "Infraestructura", "items": ["Linux · Proxmox", "Docker · Nginx", "Cloudflare Tunnel/Access", "Zabbix · Grafana"] },
+      { "group": "Redes y TI", "items": ["Active Directory", "GLPI", "DNS · SSH"] },
+      { "group": "Calidad", "items": ["Tests de contrato y fuzzing", "Playwright · Vitest", "CI con GitHub Actions"] },
+      { "group": "IA aplicada", "items": ["Claude Code · Codex", "MCP"] }
+    ],
+    "pt": [
+      { "group": "Backend", "items": ["Rust · Actix Web · axum · tokio · SQLx", "Elixir · Phoenix LiveView", ".NET (agentes Windows)", "APIs REST · OpenAPI"] },
+      { "group": "Dados", "items": ["PostgreSQL", "SQLite", "Modelagem de dados e migrações"] },
+      { "group": "Frontend", "items": ["React · TypeScript", "Redux Toolkit · Vite", "Tailwind CSS"] },
+      { "group": "Infraestrutura", "items": ["Linux · Proxmox", "Docker · Nginx", "Cloudflare Tunnel/Access", "Zabbix · Grafana"] },
+      { "group": "Redes e TI", "items": ["Active Directory", "GLPI", "DNS · SSH"] },
+      { "group": "Qualidade", "items": ["Testes de contrato e fuzzing", "Playwright · Vitest", "CI com GitHub Actions"] },
+      { "group": "IA aplicada", "items": ["Claude Code · Codex", "MCP"] }
+    ],
+    "en": [
+      { "group": "Backend", "items": ["Rust · Actix Web · axum · tokio · SQLx", "Elixir · Phoenix LiveView", ".NET (Windows agents)", "REST APIs · OpenAPI"] },
+      { "group": "Data", "items": ["PostgreSQL", "SQLite", "Data modeling and migrations"] },
+      { "group": "Frontend", "items": ["React · TypeScript", "Redux Toolkit · Vite", "Tailwind CSS"] },
+      { "group": "Infrastructure", "items": ["Linux · Proxmox", "Docker · Nginx", "Cloudflare Tunnel/Access", "Zabbix · Grafana"] },
+      { "group": "Networks & IT", "items": ["Active Directory", "GLPI", "DNS · SSH"] },
+      { "group": "Quality", "items": ["Contract tests and fuzzing", "Playwright · Vitest", "CI with GitHub Actions"] },
+      { "group": "Applied AI", "items": ["Claude Code · Codex", "MCP"] }
+    ]
+  },
+  "languages": {
+    "es": [
+      { "name": "Español", "level": "Nativo", "value": 5 },
+      { "name": "Portugués", "level": "Nativo", "value": 5 },
+      { "name": "Inglés", "level": "Intermedio (B1) · lectura técnica diaria, en formación activa", "value": 3 }
+    ],
+    "pt": [
+      { "name": "Espanhol", "level": "Nativo", "value": 5 },
+      { "name": "Português", "level": "Nativo", "value": 5 },
+      { "name": "Inglês", "level": "Intermediário (B1) · leitura técnica diária, em formação ativa", "value": 3 }
+    ],
+    "en": [
+      { "name": "Spanish", "level": "Native", "value": 5 },
+      { "name": "Portuguese", "level": "Native", "value": 5 },
+      { "name": "English", "level": "Intermediate (B1) · daily technical reading, actively improving", "value": 3 }
+    ]
+  },
+  "education": {
+    "es": [
+      { "title": "Formación autodidacta", "detail": "Desarrollo de software, redes e infraestructura, aprendidos construyendo y operando sistemas reales." }
+    ],
+    "pt": [
+      { "title": "Formação autodidata", "detail": "Desenvolvimento de software, redes e infraestrutura, aprendidos construindo e operando sistemas reais." }
+    ],
+    "en": [
+      { "title": "Self-taught", "detail": "Software development, networking and infrastructure, learned by building and running real systems." }
+    ]
+  },
+  "labels": {
+    "es": { "experience": "Experiencia", "experienceTitle": "Lo que construyo en el trabajo.", "experienceIntro": "Sistemas en producción: desde el modelo de datos hasta el servidor donde corren.", "skills": "Stack técnico", "languages": "Idiomas", "education": "Formación", "projects": "Proyectos con código o demo", "links": "Enlaces", "present": "Actualidad" },
+    "pt": { "experience": "Experiência", "experienceTitle": "O que construo no trabalho.", "experienceIntro": "Sistemas em produção: do modelo de dados ao servidor onde rodam.", "skills": "Stack técnico", "languages": "Idiomas", "education": "Formação", "projects": "Projetos com código ou demo", "links": "Links", "present": "Atual" },
+    "en": { "experience": "Experience", "experienceTitle": "What I build at work.", "experienceIntro": "Systems in production: from the data model to the server they run on.", "skills": "Tech stack", "languages": "Languages", "education": "Education", "projects": "Projects with code or demo", "links": "Links", "present": "Present" }
+  }
+}

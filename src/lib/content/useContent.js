@@ -4,6 +4,7 @@ import {
   getAbout,
   getContact,
   getCvData,
+  getExperience,
   getFeaturedProjects,
   getProfile,
   getProjects,
@@ -38,6 +39,11 @@ export function useProjects() {
 export function useFeaturedProjects() {
   const { language } = useLanguage();
   return useMemo(() => getFeaturedProjects(language), [language]);
+}
+
+export function useExperience() {
+  const { language } = useLanguage();
+  return useMemo(() => getExperience(language), [language]);
 }
 
 export function useCvData() {

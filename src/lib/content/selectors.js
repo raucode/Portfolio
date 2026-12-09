@@ -64,6 +64,25 @@ export function getProjects(language) {
     });
 }
 
+export function getExperience(language) {
+  const { experience = {} } = loadSiteContent();
+
+  return {
+    jobs: safeArray(experience.jobs).map((job = {}) => ({
+      slug: job.slug || "",
+      company: job.company || "",
+      location: job.location || "",
+      period: job.period || null,
+      stack: safeArray(job.stack),
+      ...(getLocalizedValue(job.content, language) || {}),
+    })),
+    skills: safeArray(getLocalizedValue(experience.skills, language)),
+    languages: safeArray(getLocalizedValue(experience.languages, language)),
+    education: safeArray(getLocalizedValue(experience.education, language)),
+    labels: getLocalizedValue(experience.labels, language) || {},
+  };
+}
+
 export function getFeaturedProjects(language) {
   return getProjects(language).filter((project) => project.featured);
 }
@@ -75,6 +94,7 @@ export function getCvData(language) {
   const about = getAbout(language);
   const contact = getContact(language);
   const stack = getStack(language);
+  const experience = getExperience(language);
 
   const localizedCv = getLocalizedValue(cv.content, language) || {};
   const settings = cv.settings || {};
@@ -127,7 +147,7 @@ export function getCvData(language) {
       name: profile.name || "",
       firstName: profile.firstName || "",
       lastName: profile.lastName || "",
-      role: profile.role || "",
+      role: localizedCv.headline || profile.role || "",
       email: cv.basics?.email || contact.email || "",
       website: cv.basics?.website || "",
       github: cv.basics?.github || contact.github || "",
@@ -136,6 +156,7 @@ export function getCvData(language) {
     },
     summary,
     projects,
+    experience,
     stack: includeStack ? safeArray(stack.items) : [],
     contact: includeContact
       ? {
