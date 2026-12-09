@@ -60,16 +60,18 @@ export function useMotionFx(deps = []) {
         const delay = Number(el.style.getPropertyValue("--d") || 0) * 110;
         timers.push(setTimeout(() => el.classList.add("settled"), 1200 + delay));
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
     REVEAL_GROUPS.forEach(([selector, stagger]) => {
       document.querySelectorAll(selector).forEach((el, index) => {
         if (el.hasAttribute("data-reveal") || el.closest("[hidden]")) return;
         el.setAttribute("data-reveal", "");
         if (stagger) el.style.setProperty("--d", String(index % 4));
-        observer.observe(el);
       });
     });
+    // Observe everything still hidden, including elements tagged by a previous
+    // run whose observer was disconnected (otherwise they would never appear).
+    document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => observer.observe(el));
 
     cache.current = {
       jobs: [...document.querySelectorAll(".job")],
@@ -97,7 +99,7 @@ export function useMotionFx(deps = []) {
     const pointer = { x: -100, y: -100, inside: false };
     const hero3d = { x: 0, y: 0 };
     const tilts = new Map(); // element -> { x, y, tx, ty }
-    let hovered = null, navHover = null, lastY = window.scrollY, velocity = 0, raf = 0;
+    let hovered = null, navHover = null, lastY = window.scrollY, velocity = 0, raf = 0, tick = 0;
 
     const placeIndicator = (link) => {
       if (!nav) return;
@@ -112,6 +114,17 @@ export function useMotionFx(deps = []) {
       const y = window.scrollY, vh = window.innerHeight;
       const delta = y - lastY; lastY = y;
       velocity = lerp(velocity, delta, 0.12);
+
+      // Failsafe: content above the fold line must never stay invisible.
+      if (++tick % 20 === 0) {
+        document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => {
+          if (el.closest("[hidden]")) return;
+          if (el.getBoundingClientRect().top < vh * 0.95) {
+            el.classList.add("in");
+            setTimeout(() => el.classList.add("settled"), 1200);
+          }
+        });
+      }
 
       // Scroll progress + hero parallax.
       const max = root.scrollHeight - vh;
