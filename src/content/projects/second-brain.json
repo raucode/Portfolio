@@ -1,9 +1,9 @@
 {
   "slug": "second-brain",
-  "featured": true,
+  "featured": false,
   "visible": true,
   "includeInCv": true,
-  "order": 2,
+  "order": 3.5,
   "access": "private",
   "stack": [
     "Rust",

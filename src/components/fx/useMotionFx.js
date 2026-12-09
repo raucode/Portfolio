@@ -23,22 +23,43 @@ const SCRAMBLE = "!<>-_\\/[]{}=+*^?#01";
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
-function scramble(link) {
-  const node = link.firstChild;
-  if (!node || node.nodeType !== Node.TEXT_NODE || link.dataset.scrambling) return;
-  // Mutate the existing text node (React owns it) and restore the same text.
+// Titles that "decode" when their block appears.
+const DECODE = ".section-index, h2 .w, h3, .job-period, .project-number > span, .terminal-title span, .principles span";
+const busy = new WeakSet();
+
+// Scrambles one text node and resolves it left to right. It mutates the node
+// React owns and restores the same text; if React changes the text meanwhile
+// (language switch), it stops and leaves React's value.
+function scrambleNode(node, total = 12) {
+  if (busy.has(node)) return;
   const label = node.nodeValue;
-  link.dataset.scrambling = "1";
-  let frame = 0;
-  const total = 12;
+  if (!label || !label.trim()) return;
+  busy.add(node);
+  let frame = 0, written = label;
   const tick = () => {
+    if (node.nodeValue !== written) { busy.delete(node); return; }
     frame++;
     const solved = Math.floor((frame / total) * label.length);
-    node.nodeValue = label.split("").map((ch, i) => (i < solved || ch === " " ? ch : SCRAMBLE[Math.floor(Math.random() * SCRAMBLE.length)])).join("");
-    if (frame < total) setTimeout(tick, 28);
-    else { node.nodeValue = label; delete link.dataset.scrambling; }
+    written = frame >= total ? label : label.split("").map((ch, i) => (i < solved || ch === " " ? ch : SCRAMBLE[Math.floor(Math.random() * SCRAMBLE.length)])).join("");
+    node.nodeValue = written;
+    if (frame < total) setTimeout(tick, 32);
+    else busy.delete(node);
   };
   tick();
+}
+
+function scrambleText(el, total) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) scrambleNode(node, total);
+}
+
+function scramble(link) {
+  const node = link.firstChild;
+  if (node?.nodeType === Node.TEXT_NODE) scrambleNode(node);
+}
+
+function decodeBlock(el, delay) {
+  setTimeout(() => el.querySelectorAll(DECODE).forEach((t) => scrambleText(t, 16)), delay);
 }
 
 export function useMotionFx(deps = []) {
@@ -59,6 +80,7 @@ export function useMotionFx(deps = []) {
         // Once the entrance has finished, hand `transform` over to the tilt.
         const delay = Number(el.style.getPropertyValue("--d") || 0) * 110;
         timers.push(setTimeout(() => el.classList.add("settled"), 1200 + delay));
+        decodeBlock(el, 120 + delay);
       });
     }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
@@ -96,6 +118,9 @@ export function useMotionFx(deps = []) {
     const hero = document.querySelector(".hero");
     const portrait = document.querySelector(".portrait-panel");
 
+    // Hero labels decode on load, alongside the headline flip.
+    const heroDecode = setTimeout(() => document.querySelectorAll(".hero-copy .eyebrow, .portrait-label, .portrait-caption strong").forEach((t) => scrambleText(t, 18)), 250);
+
     const pointer = { x: -100, y: -100, inside: false };
     const hero3d = { x: 0, y: 0 };
     const tilts = new Map(); // element -> { x, y, tx, ty }
@@ -122,6 +147,7 @@ export function useMotionFx(deps = []) {
           if (el.getBoundingClientRect().top < vh * 0.95) {
             el.classList.add("in");
             setTimeout(() => el.classList.add("settled"), 1200);
+            decodeBlock(el, 120);
           }
         });
       }
@@ -236,6 +262,7 @@ export function useMotionFx(deps = []) {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(heroDecode);
       window.removeEventListener("pointermove", onPointer);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       nav?.removeEventListener("pointerover", onNavOver);

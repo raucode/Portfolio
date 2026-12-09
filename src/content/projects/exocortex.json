@@ -1,9 +1,9 @@
 {
   "slug": "exocortex",
-  "featured": false,
+  "featured": true,
   "visible": true,
   "includeInCv": false,
-  "order": 3.5,
+  "order": 2,
   "access": "private",
   "stack": ["Rust", "axum", "React", "TypeScript", "PostgreSQL", "MCP"],
   "links": { "github": "", "demo": "" },
