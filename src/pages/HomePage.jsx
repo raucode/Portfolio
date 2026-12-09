@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAbout, useContactContent, useExperience, useProfile, useProjects, useStack } from '../lib/content/useContent';
 import { formatPeriod } from '../lib/content/format';
 import Rich from '../components/ui/Rich';
-import HeroScene from '../components/fx/HeroScene';
+import BackgroundScene from '../components/fx/BackgroundScene';
 import { useMotionFx } from '../components/fx/useMotionFx';
 import { portfolioCopy } from '../locales/portfolio';
 
@@ -17,6 +17,13 @@ const navIds = ['projects', 'stack', 'about', 'contact'];
 // every `h1 span` with "> ".
 function Words({ text, offset = 0 }) {
   return text.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<i className="w" style={{ '--i': offset + i }}>{word}</i></Fragment>);
+}
+
+const MARQUEE = ['Rust', 'PostgreSQL', 'Elixir', 'React', 'Docker', 'Proxmox', 'Linux', 'Active Directory', 'TypeScript', 'Nginx', 'Zabbix', 'MCP'];
+
+// Two copies so the track can loop seamlessly; motion comes from useMotionFx.
+function Marquee({ dir = 'left' }) {
+  return <div className="marquee" aria-hidden="true"><div className="marquee-track" data-dir={dir}>{[...MARQUEE, ...MARQUEE].map((word, i) => <span key={i}>{word}</span>)}</div></div>;
 }
 
 function Tags({ items }) {
@@ -48,7 +55,7 @@ function ExperienceSection({ experience, language }) {
   const { jobs, labels } = experience;
   if (!jobs.length) return null;
   return <section className="section experience-section" id="experience"><div className="wrap">
-    <div className="section-top"><div><span className="section-index">01 / {labels.experience}</span><h2>{labels.experienceTitle}</h2></div><p>{labels.experienceIntro}</p></div>
+    <div className="section-top"><div><span className="section-index">01 / {labels.experience}</span><h2><Words text={labels.experienceTitle} /></h2></div><p>{labels.experienceIntro}</p></div>
     <ol className="timeline">
       {jobs.map(job => <li key={job.slug} className="job">
         <div className="job-meta mono">
@@ -87,7 +94,9 @@ export default function HomePage() {
 
   return <>
     <a className="skip" href="#main">{t.skip}</a>
+    <BackgroundScene />
     <div className="scroll-progress" aria-hidden="true" />
+    <div className="cursor" aria-hidden="true" />
     <header className="header" id="top" onKeyDown={event => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuRef.current?.focus(); } }}>
       <div className="wrap nav-row">
         <a className="brand" href="#top" aria-label={profile.name}><span className="brand-mark" aria-hidden="true">rf.</span><span>{profile.name}<em>.</em></span></a>
@@ -95,6 +104,7 @@ export default function HomePage() {
           <a href="#experience" onClick={() => setMenuOpen(false)}>{experience.labels.experience}</a>
           {navIds.map((id, i) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{t.nav[i]}</a>)}
           <a href="#infra" onClick={() => setMenuOpen(false)}>{t.infraNav}</a>
+          <span className="nav-indicator" aria-hidden="true" />
         </nav>
         <label className="sr-only" htmlFor="language">{t.language}</label>
         <select className="language" id="language" value={language} onChange={event => setLanguage(event.target.value)}><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option></select>
@@ -103,20 +113,22 @@ export default function HomePage() {
       </div>
     </header>
     <main id="main">
-      <section className="hero"><HeroScene /><div className="wrap">
+      <section className="hero"><div className="wrap">
         <div className="hero-grid"><div className="hero-copy"><span className="eyebrow">{t.role}</span><h1><Words text={t.headlineStart} /><br /><span className="headline-accent"><Words text={t.headlineEnd} offset={headlineStartWords} /></span></h1><p className="lead">{t.profileLead}</p><div className="hero-actions"><a className="button primary" href="#projects">{t.view}<ArrowUpRight aria-hidden="true" /></a><Link className="button" to="/resume">{t.cv}<ArrowUpRight aria-hidden="true" /></Link></div></div>
           <div className="portrait-panel"><div className="portrait-grid" aria-hidden="true" /><span className="portrait-label mono">RAÚL FIGUERA / @RAUCODE</span><img src="/images/raul.png" alt={profile.name} width="480" height="480" fetchPriority="high" /><div className="portrait-caption"><div><strong>{t.portraitRole}</strong><small>{t.location}</small></div><span className="dot" aria-hidden="true" /></div></div>
         </div>
         <div className="hero-strip mono"><span>{about.quote}</span><div className="skills"><span>Rust</span><span>PostgreSQL</span><span>Linux</span><span>Docker</span></div><a href="#projects">{t.scroll}<ArrowDown aria-hidden="true" /></a></div>
       </div></section>
+      <Marquee />
       <ExperienceSection experience={experience} language={language} />
-      <section className="section" id="projects"><div className="wrap"><div className="section-top"><div><span className="section-index">02 / {t.nav[0]}</span><h2>{t.projectsTitle}</h2></div><p>{t.featuredIntro}</p></div><div className="projects-grid">{featured.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} language={language} t={t} />)}</div>
+      <section className="section" id="projects"><div className="wrap"><div className="section-top"><div><span className="section-index">02 / {t.nav[0]}</span><h2><Words text={t.projectsTitle} /></h2></div><p>{t.featuredIntro}</p></div><div className="projects-grid">{featured.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} language={language} t={t} />)}</div>
         {additional.length > 0 && <div className="more-projects"><button className="button" type="button" aria-expanded={moreOpen} aria-controls="more-projects" onClick={() => setMoreOpen(value => !value)}>{moreOpen ? t.showLess : `${t.showMore} (${additional.length})`}<ArrowDown aria-hidden="true" className={moreOpen ? 'rotated' : ''} /></button><div id="more-projects" hidden={!moreOpen}><p className="catalog-note">{t.catalogNote}</p><div className="projects-grid">{additional.map((p, i) => <ProjectCard key={p.slug} project={p} index={i + 3} language={language} t={t} />)}</div></div></div>}
       </div></section>
-      <section className="section infra-section" id="infra"><div className="wrap infra-layout"><div><span className="section-index">03 / {t.infraNav}</span><h2>{t.infraTitle}</h2><p className="infra-lead">{t.infraDescription}</p><Tags items={['Proxmox', 'Linux', 'Docker', 'Nginx', 'Cloudflare', 'Zabbix', 'Grafana']} /></div><div className="infra-terminal"><div className="terminal-title"><Server size={16} aria-hidden="true" /><span>infrastructure / self-hosted</span></div><ul>{t.infraItems.map(([name, description], i) => <li key={name}><span className="terminal-check" aria-hidden="true">[0{i + 1}]</span><div><strong>{name}</strong><p>{description}</p></div></li>)}</ul><div className="terminal-footer mono">{t.infraFooter}</div></div></div></section>
-      <section className="section stack-section" id="stack"><div className="wrap"><div className="section-top"><div><span className="section-index">04 / STACK</span><h2>{t.stackTitle}</h2></div><p>{t.stackIntro}</p></div><div className="stack-grid">{stack.items.map((item, i) => { const Icon = icons[i] || Code2; return <article key={item.title} className={`stack-item ${item.wide ? "stack-item--wide" : ""}`}><span className="stack-icon" aria-hidden="true"><Icon size={20} /></span><h3>{item.title}</h3><p>{item.description}</p><Tags items={item.tech} /></article>; })}</div></div></section>
-      <section className="section" id="about"><div className="wrap about-grid"><div className="about-title"><span className="section-index">05 / {t.nav[2]}</span><h2>{t.about}</h2><p className="quote">“{about.quote}”</p></div><div className="about-text"><p>{about.paragraph}</p><div className="principles">{about.highlights.map(h => <span key={h}>{h}</span>)}</div></div></div></section>
-      <section className="contact" id="contact"><div className="wrap contact-inner"><div><span className="section-index">06 / {t.nav[3]}</span><h2>{t.contactTitle}</h2><p>{t.contactLead}</p></div><div><a className="button" href={`mailto:${contact.email}`}>{t.email}<ArrowUpRight aria-hidden="true" /></a><a className="contact-email" href={`mailto:${contact.email}`}>{contact.email}</a></div></div></section>
+      <section className="section infra-section" id="infra"><div className="wrap infra-layout"><div><span className="section-index">03 / {t.infraNav}</span><h2><Words text={t.infraTitle} /></h2><p className="infra-lead">{t.infraDescription}</p><Tags items={['Proxmox', 'Linux', 'Docker', 'Nginx', 'Cloudflare', 'Zabbix', 'Grafana']} /></div><div className="infra-terminal"><div className="terminal-title"><Server size={16} aria-hidden="true" /><span>infrastructure / self-hosted</span></div><ul>{t.infraItems.map(([name, description], i) => <li key={name}><span className="terminal-check" aria-hidden="true">[0{i + 1}]</span><div><strong>{name}</strong><p>{description}</p></div></li>)}</ul><div className="terminal-footer mono">{t.infraFooter}</div></div></div></section>
+      <section className="section stack-section" id="stack"><div className="wrap"><div className="section-top"><div><span className="section-index">04 / STACK</span><h2><Words text={t.stackTitle} /></h2></div><p>{t.stackIntro}</p></div><div className="stack-grid">{stack.items.map((item, i) => { const Icon = icons[i] || Code2; return <article key={item.title} className={`stack-item ${item.wide ? "stack-item--wide" : ""}`}><span className="stack-icon" aria-hidden="true"><Icon size={20} /></span><h3>{item.title}</h3><p>{item.description}</p><Tags items={item.tech} /></article>; })}</div></div></section>
+      <section className="section" id="about"><div className="wrap about-grid"><div className="about-title"><span className="section-index">05 / {t.nav[2]}</span><h2><Words text={t.about} /></h2><p className="quote">“{about.quote}”</p></div><div className="about-text"><p>{about.paragraph}</p><div className="principles">{about.highlights.map(h => <span key={h}>{h}</span>)}</div></div></div></section>
+      <Marquee dir="right" />
+      <section className="contact" id="contact"><div className="wrap contact-inner"><div><span className="section-index">06 / {t.nav[3]}</span><h2><Words text={t.contactTitle} /></h2><p>{t.contactLead}</p></div><div><a className="button" href={`mailto:${contact.email}`}>{t.email}<ArrowUpRight aria-hidden="true" /></a><a className="contact-email" href={`mailto:${contact.email}`}>{contact.email}</a></div></div></section>
     </main>
     <footer className="footer"><div className="wrap footer-inner"><span>© {new Date().getFullYear()} {profile.name} · raulabz.online</span><div className="footer-links"><a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight aria-hidden="true" /></a><a href="#top">{t.top} ↑</a></div></div></footer>
   </>;
