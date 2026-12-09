@@ -1,14 +1,23 @@
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowDown, Menu, Server, Network, Code2, Terminal, Workflow, Wrench, Bot, Lock, FolderCode } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAbout, useContactContent, useExperience, useProfile, useProjects, useStack } from '../lib/content/useContent';
 import { formatPeriod } from '../lib/content/format';
 import Rich from '../components/ui/Rich';
+import HeroScene from '../components/fx/HeroScene';
+import { useMotionFx } from '../components/fx/useMotionFx';
 import { portfolioCopy } from '../locales/portfolio';
 
 const icons = [Code2, Server, Network, Terminal, Workflow, Wrench, Bot];
 const navIds = ['projects', 'stack', 'about', 'contact'];
+
+// Splits a line into word spans for the headline animation; `offset` continues
+// the stagger across lines. No <span> wrappers: the terminal theme prefixes
+// every `h1 span` with "> ".
+function Words({ text, offset = 0 }) {
+  return text.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<i className="w" style={{ '--i': offset + i }}>{word}</i></Fragment>);
+}
 
 function Tags({ items }) {
   return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>;
@@ -73,9 +82,12 @@ export default function HomePage() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
+  useMotionFx([language, moreOpen]);
+  const headlineStartWords = t.headlineStart.split(' ').length;
 
   return <>
     <a className="skip" href="#main">{t.skip}</a>
+    <div className="scroll-progress" aria-hidden="true" />
     <header className="header" id="top" onKeyDown={event => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuRef.current?.focus(); } }}>
       <div className="wrap nav-row">
         <a className="brand" href="#top" aria-label={profile.name}><span className="brand-mark" aria-hidden="true">rf.</span><span>{profile.name}<em>.</em></span></a>
@@ -91,8 +103,8 @@ export default function HomePage() {
       </div>
     </header>
     <main id="main">
-      <section className="hero"><div className="wrap">
-        <div className="hero-grid"><div className="hero-copy"><span className="eyebrow">{t.role}</span><h1>{t.headlineStart}<br /><span>{t.headlineEnd}</span></h1><p className="lead">{t.profileLead}</p><div className="hero-actions"><a className="button primary" href="#projects">{t.view}<ArrowUpRight aria-hidden="true" /></a><Link className="button" to="/resume">{t.cv}<ArrowUpRight aria-hidden="true" /></Link></div></div>
+      <section className="hero"><HeroScene /><div className="wrap">
+        <div className="hero-grid"><div className="hero-copy"><span className="eyebrow">{t.role}</span><h1><Words text={t.headlineStart} /><br /><span className="headline-accent"><Words text={t.headlineEnd} offset={headlineStartWords} /></span></h1><p className="lead">{t.profileLead}</p><div className="hero-actions"><a className="button primary" href="#projects">{t.view}<ArrowUpRight aria-hidden="true" /></a><Link className="button" to="/resume">{t.cv}<ArrowUpRight aria-hidden="true" /></Link></div></div>
           <div className="portrait-panel"><div className="portrait-grid" aria-hidden="true" /><span className="portrait-label mono">RAÚL FIGUERA / @RAUCODE</span><img src="/images/raul.png" alt={profile.name} width="480" height="480" fetchPriority="high" /><div className="portrait-caption"><div><strong>{t.portraitRole}</strong><small>{t.location}</small></div><span className="dot" aria-hidden="true" /></div></div>
         </div>
         <div className="hero-strip mono"><span>{about.quote}</span><div className="skills"><span>Rust</span><span>PostgreSQL</span><span>Linux</span><span>Docker</span></div><a href="#projects">{t.scroll}<ArrowDown aria-hidden="true" /></a></div>
