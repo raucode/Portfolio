@@ -157,13 +157,8 @@ export function useMotionFx(deps = []) {
       root.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : "0");
       if (hero) hero.style.setProperty("--hp", clamp(y / hero.offsetHeight, 0, 1).toFixed(4));
 
-      // Header: glass once scrolled; hides going down, returns going up.
-      if (header) {
-        header.classList.toggle("is-scrolled", y > 24);
-        const menuOpen = !!header.querySelector(".nav.open");
-        if (!menuOpen && y > vh * 0.5 && delta > 4) header.classList.add("is-hidden");
-        else if (delta < -4 || y < vh * 0.5 || menuOpen) header.classList.remove("is-hidden");
-      }
+      // Header: floating capsule tightens once scrolled (always visible).
+      if (header) header.classList.toggle("is-scrolled", y > 24);
 
       // Scroll-spy: the last section whose top passed 40% of the viewport.
       let active = null;

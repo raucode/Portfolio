@@ -4,13 +4,13 @@
   "visible": true,
   "includeInCv": false,
   "order": 2,
-  "access": "private",
+  "access": "public",
   "stack": ["Rust", "axum", "React", "TypeScript", "PostgreSQL", "MCP"],
-  "links": { "github": "", "demo": "" },
+  "links": { "github": "", "demo": "https://exocortex.raulabz.online" },
   "media": {
-    "cover": "",
-    "kind": "none",
-    "alt": { "es": "Exocortex", "en": "Exocortex", "pt": "Exocortex" }
+    "cover": "/project_preview/exocortex-dashboard.jpg",
+    "kind": "demo",
+    "alt": { "es": "Dashboard de Exocortex", "en": "Exocortex dashboard", "pt": "Dashboard do Exocortex" }
   },
   "content": {
     "es": {

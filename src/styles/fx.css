@@ -33,23 +33,43 @@ html, body { overflow-x: clip; }
   pointer-events: none;
 }
 
-/* ---------- Header: sticky glass, shrinks, hides on the way down ---------- */
+/* ---------- Header: floating glass capsule, always pinned to the top ---------- */
 .header {
   position: sticky;
   top: 0;
   z-index: 60;
-  border-bottom-color: transparent;
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1), background-color .35s, border-color .35s, backdrop-filter .35s;
+  padding-top: 16px;
+  border: 0;
+  background: transparent;
+  pointer-events: none; /* the strip around the capsule stays clickable-through */
+  transition: padding-top .4s cubic-bezier(.2, .8, .2, 1);
 }
-.header .nav-row { transition: min-height .4s cubic-bezier(.2, .8, .2, 1); }
-.header.is-scrolled {
-  background-color: color-mix(in srgb, var(--bg) 74%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  border-bottom-color: var(--line);
+.header .nav-row {
+  pointer-events: auto;
+  min-height: 72px;
+  padding: 0 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 12px 40px #0005, inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+  transition: min-height .4s cubic-bezier(.2, .8, .2, 1), background-color .35s, box-shadow .35s, border-color .35s;
 }
-.header.is-scrolled .nav-row { min-height: 66px; }
-.header.is-hidden { transform: translate3d(0, -100%, 0); }
+.header.is-scrolled { padding-top: 10px; }
+.header.is-scrolled .nav-row {
+  min-height: 60px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+  box-shadow: 0 18px 50px #0008, 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+@media (max-width: 760px) {
+  .header { padding-top: 10px; }
+  .header .nav-row { min-height: 62px; padding: 0 10px 0 14px; border-radius: 16px; }
+  .header.is-scrolled .nav-row { min-height: 58px; }
+  .header .nav { order: 10; } /* links open below the controls, not above them */
+  .header .nav.open { padding-bottom: 12px; }
+}
 
 .nav { position: relative; }
 .nav a { position: relative; transition: color .25s; font-variant-ligatures: none; }
