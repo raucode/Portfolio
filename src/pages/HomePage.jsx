@@ -96,7 +96,6 @@ export default function HomePage() {
     <a className="skip" href="#main">{t.skip}</a>
     <BackgroundScene />
     <div className="scroll-progress" aria-hidden="true" />
-    <div className="cursor" aria-hidden="true" />
     <header className="header" id="top" onKeyDown={event => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuRef.current?.focus(); } }}>
       <div className="wrap nav-row">
         <a className="brand" href="#top" aria-label={profile.name}><span className="brand-mark" aria-hidden="true">rf.</span><span>{profile.name}<em>.</em></span></a>

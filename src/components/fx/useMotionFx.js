@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 // everything through CSS variables / classes (see styles/fx.css):
 //   reveal-on-scroll (3D) · header shrink/hide · nav scroll-spy indicator ·
 //   smoothed card tilt · hero-wide portrait perspective · velocity marquees ·
-//   image parallax · timeline drawing · cursor ring · magnetic buttons.
+//   image parallax · timeline drawing · magnetic buttons.
 // Nothing runs when the visitor prefers reduced motion.
 
 const REVEAL_GROUPS = [
@@ -88,16 +88,13 @@ export function useMotionFx(deps = []) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const root = document.documentElement;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (fine) root.classList.add("has-cursor");
 
     const header = document.querySelector(".header");
     const nav = document.querySelector(".nav");
     const hero = document.querySelector(".hero");
     const portrait = document.querySelector(".portrait-panel");
-    const cursor = document.querySelector(".cursor");
 
     const pointer = { x: -100, y: -100, inside: false };
-    const ring = { x: -100, y: -100 };
     const hero3d = { x: 0, y: 0 };
     const tilts = new Map(); // element -> { x, y, tx, ty }
     let hovered = null, navHover = null, lastY = window.scrollY, velocity = 0, raf = 0;
@@ -181,10 +178,8 @@ export function useMotionFx(deps = []) {
         hero.style.setProperty("--pny", hero3d.y.toFixed(4));
       }
 
-      // Cursor ring + magnetic buttons.
+      // Magnetic buttons.
       if (fine) {
-        ring.x = lerp(ring.x, pointer.x, 0.2); ring.y = lerp(ring.y, pointer.y, 0.2);
-        if (cursor) cursor.style.transform = `translate3d(${ring.x.toFixed(1)}px, ${ring.y.toFixed(1)}px, 0)`;
         magnets.forEach((m) => {
           const rect = m.el.getBoundingClientRect();
           const dx = pointer.x - (rect.left + rect.width / 2), dy = pointer.y - (rect.top + rect.height / 2);
@@ -197,7 +192,6 @@ export function useMotionFx(deps = []) {
 
     const onPointer = (event) => {
       pointer.x = event.clientX; pointer.y = event.clientY; pointer.inside = true;
-      if (cursor) cursor.classList.toggle("is-link", !!event.target.closest?.("a, button, select, summary, .project, .stack-item"));
       const card = fine ? event.target.closest?.(TILT) : null;
       hovered = card || null;
       if (card) {
@@ -233,7 +227,7 @@ export function useMotionFx(deps = []) {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       nav?.removeEventListener("pointerover", onNavOver);
       nav?.removeEventListener("pointerleave", onNavOut);
-      root.classList.remove("fx", "has-cursor");
+      root.classList.remove("fx");
     };
   }, []);
 }

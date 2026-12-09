@@ -220,33 +220,9 @@ html, body { overflow-x: clip; }
 .marquee-track span:nth-child(3n + 2) { color: var(--accent); -webkit-text-stroke: 0; }
 .marquee-track span::after { content: "/"; margin-left: .7em; color: var(--line); -webkit-text-stroke: 0; font-weight: 400; }
 
-/* ---------- Cursor ring ---------- */
-.cursor { display: none; }
-.has-cursor .cursor {
-  display: block;
-  position: fixed;
-  left: -18px;
-  top: -18px;
-  width: 36px;
-  height: 36px;
-  z-index: 80;
-  pointer-events: none;
-}
-.cursor::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 40%, transparent);
-  transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), background-color .3s, opacity .3s;
-  opacity: .7;
-}
-.cursor.is-link::before { transform: scale(1.7); background-color: color-mix(in srgb, var(--accent) 12%, transparent); opacity: 1; }
-
 /* Magnetic buttons move with `translate`, set from JS. */
 .nav-contact, .hero-actions .button, .contact .button { transition: transform .2s, background .2s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-progress, .cursor { display: none; }
+  .scroll-progress { display: none; }
 }
