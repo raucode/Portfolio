@@ -59,9 +59,6 @@ function scramble(link) {
   if (node?.nodeType === Node.TEXT_NODE) scrambleNode(node);
 }
 
-function decodeBlock(el, delay) {
-  setTimeout(() => el.querySelectorAll(DECODE).forEach((t) => scrambleText(t, 42)), delay);
-}
 
 export function useMotionFx(deps = []) {
   const cache = useRef({ jobs: [], images: [], marquees: [], spy: [], magnets: [] });
@@ -81,7 +78,6 @@ export function useMotionFx(deps = []) {
         // Once the entrance has finished, hand `transform` over to the tilt.
         const delay = Number(el.style.getPropertyValue("--d") || 0) * 110;
         timers.push(setTimeout(() => el.classList.add("settled"), 1200 + delay));
-        decodeBlock(el, 120 + delay);
       });
     }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
@@ -96,6 +92,18 @@ export function useMotionFx(deps = []) {
     // run whose observer was disconnected (otherwise they would never appear).
     document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => observer.observe(el));
 
+    // Titles decode every time they come into view (not only on the first
+    // reveal), so one scrolled past quickly still builds when you come back.
+    const decoder = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const block = entry.target.closest("[data-reveal]");
+        const delay = block ? Number(block.style.getPropertyValue("--d") || 0) * 110 : 0;
+        timers.push(setTimeout(() => scrambleText(entry.target, 42), 120 + delay));
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(`[data-reveal] :is(${DECODE})`).forEach((el) => decoder.observe(el));
+
     cache.current = {
       jobs: [...document.querySelectorAll(".job")],
       images: [...document.querySelectorAll(".project-preview img")],
@@ -104,7 +112,7 @@ export function useMotionFx(deps = []) {
       magnets: [...document.querySelectorAll(MAGNETIC)].map((el) => ({ el, x: 0, y: 0 })),
     };
 
-    return () => { observer.disconnect(); timers.forEach(clearTimeout); };
+    return () => { observer.disconnect(); decoder.disconnect(); timers.forEach(clearTimeout); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
@@ -149,7 +157,6 @@ export function useMotionFx(deps = []) {
           if (el.getBoundingClientRect().top < vh * 0.95) {
             el.classList.add("in");
             setTimeout(() => el.classList.add("settled"), 1200);
-            decodeBlock(el, 120);
           }
         });
       }
