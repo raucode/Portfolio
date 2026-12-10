@@ -1,7 +1,8 @@
 {
   "slug": "finanzas",
   "featured": false,
-  "visible": false,
+  "visible": true,
+  "status": "inactive",
   "includeInCv": false,
   "order": 9,
   "access": "private",

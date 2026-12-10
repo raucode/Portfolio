@@ -1,7 +1,8 @@
 {
   "slug": "minecraft-admin",
   "featured": false,
-  "visible": false,
+  "visible": true,
+  "status": "inactive",
   "includeInCv": false,
   "order": 10,
   "access": "private",

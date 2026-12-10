@@ -2,6 +2,7 @@
   "slug": "raupanel",
   "featured": false,
   "visible": true,
+  "status": "inactive",
   "includeInCv": false,
   "order": 6,
   "access": "private",

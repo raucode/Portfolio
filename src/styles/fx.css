@@ -202,6 +202,13 @@ html, body { overflow-x: clip; }
 .fx .stack-item:hover { border-color: var(--accent); }
 .fx .project-preview img { scale: 1.1; transition: transform .35s; }
 
+/* ---------- Inactive projects: shown, but visibly out of service ---------- */
+.project--inactive .project-preview img,
+.project--inactive .project-placeholder { filter: grayscale(1) brightness(.7); opacity: .75; }
+.project--inactive h3, .project--inactive .project-body > p { opacity: .8; }
+.status-inactive { color: #e0a458; letter-spacing: .08em; }
+.preview-badge--inactive { color: #e0a458; border-color: color-mix(in srgb, #e0a458 45%, transparent); }
+
 /* ---------- Experience: timeline draws as you scroll ---------- */
 .fx .job-body::after {
   content: "";

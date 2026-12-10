@@ -52,6 +52,8 @@ export function getProjects(language) {
         slug: project.slug || "",
         featured: !!project.featured,
         access: project.access || "source",
+        // "inactive": built and shipped, no longer in service (shown, but without live links).
+        inactive: project.status === "inactive",
         visible: project.visible !== false,
         includeInCv: !!project.includeInCv,
         order: typeof project.order === "number" ? project.order : 9999,

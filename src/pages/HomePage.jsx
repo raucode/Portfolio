@@ -33,19 +33,21 @@ function Tags({ items }) {
 function ProjectCard({ project, index, language, t }) {
   const [imageFailed, setImageFailed] = useState(false);
   const preview = project.media?.cover && !imageFailed;
-  return <article className="project">
+  const { inactive } = project;
+  const links = inactive ? {} : project.links;
+  return <article className={`project ${inactive ? 'project--inactive' : ''}`}>
     <div className={`project-preview ${preview ? '' : 'project-preview--empty'}`}>
-      {preview ? <img src={project.media.cover} alt={project.media.alt?.[language] || project.title} loading="lazy" width="1200" height="834" onError={() => setImageFailed(true)} /> : <div className="project-placeholder"><FolderCode size={42} aria-hidden="true" /><span>{project.title}</span><small>{t.privateProject}</small></div>}
-      {project.media?.kind === 'demo' && <span className="preview-badge">{t.demoData}</span>}
+      {preview ? <img src={project.media.cover} alt={project.media.alt?.[language] || project.title} loading="lazy" width="1200" height="834" onError={() => setImageFailed(true)} /> : <div className="project-placeholder"><FolderCode size={42} aria-hidden="true" /><span>{project.title}</span><small>{inactive ? t.inactiveNote : t.privateProject}</small></div>}
+      {inactive ? <span className="preview-badge preview-badge--inactive">{t.inactive}</span> : project.media?.kind === 'demo' && <span className="preview-badge">{t.demoData}</span>}
     </div>
     <div className="project-body">
-      <div className="project-number mono"><span>{String(index + 1).padStart(2, '0')} / {project.stack[0]}</span><span>{project.access === 'private' ? <><Lock size={11} aria-hidden="true" /> {t.privateAccess}</> : t.publicProject}</span></div>
+      <div className="project-number mono"><span>{String(index + 1).padStart(2, '0')} / {project.stack[0]}</span><span>{inactive ? <span className="status-inactive">● {t.inactive}</span> : project.access === 'private' ? <><Lock size={11} aria-hidden="true" /> {t.privateAccess}</> : t.publicProject}</span></div>
       <h3>{project.title}</h3><p>{project.summary}</p><Tags items={project.stack} />
       <details><summary>{t.details}</summary><p>{project.description}</p>{project.highlights?.length > 0 && <ul>{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>}</details>
       <div className="project-links">
-        {project.links.github && <a href={project.links.github} target="_blank" rel="noopener noreferrer">{t.code}<ArrowUpRight aria-hidden="true" /></a>}
-        {project.links.demo && <a href={project.links.demo} target="_blank" rel="noopener noreferrer">{project.access === 'private' ? t.site : t.openProject}<ArrowUpRight aria-hidden="true" /></a>}
-        {!project.links.github && !project.links.demo && <span>{t.privateProject}</span>}
+        {links.github && <a href={links.github} target="_blank" rel="noopener noreferrer">{t.code}<ArrowUpRight aria-hidden="true" /></a>}
+        {links.demo && <a href={links.demo} target="_blank" rel="noopener noreferrer">{project.access === 'private' ? t.site : t.openProject}<ArrowUpRight aria-hidden="true" /></a>}
+        {!links.github && !links.demo && <span>{inactive ? t.inactiveNote : t.privateProject}</span>}
       </div>
     </div>
   </article>;
@@ -85,7 +87,8 @@ export default function HomePage() {
   const projects = useProjects();
   const experience = useExperience();
   const featured = projects.filter(p => p.featured).slice(0, 3);
-  const additional = projects.filter(p => !featured.some(f => f.slug === p.slug));
+  // Active projects first; inactive ones close the catalog (sort is stable, so order holds within each group).
+  const additional = projects.filter(p => !featured.some(f => f.slug === p.slug)).sort((a, b) => a.inactive - b.inactive);
   const [moreOpen, setMoreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);

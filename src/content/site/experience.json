@@ -55,7 +55,7 @@
           "summary": "Construyo y opero mis propios productos de principio a fin, desplegados en un servidor que configuré y mantengo.",
           "highlights": [
             "<b>Exocortex</b>: estación de trabajo local con backend Rust (axum, tokio, PostgreSQL embebido) y frontend React/TypeScript. Migré el backend de Python a Rust validándolo con tests diferenciales, fuzzing del contrato OpenAPI, pruebas de carga y Playwright en CI.",
-            "<b>Second Brain</b>: plataforma autoalojada de proyectos y conocimiento con API Rust, PostgreSQL como fuente de verdad, réplica local con cola de sincronización y operaciones firmadas con Ed25519.",
+            "<b>Second Brain</b> (inactivo): plataforma autoalojada de proyectos y conocimiento con API Rust, PostgreSQL como fuente de verdad, réplica local con cola de sincronización y operaciones firmadas con Ed25519.",
             "<b>Servidor propio</b> con Proxmox, Docker, Nginx, Cloudflare Tunnel/Access y monitorización con Zabbix y Grafana, que aloja mis aplicaciones en producción.",
             "Fundé <b>RDX Entertainment</b>, estudio indie: Hackaton (Rust, React, PostgreSQL, en tres idiomas) y Gardenia Z (Godot)."
           ]
@@ -66,7 +66,7 @@
           "summary": "Construo e opero meus próprios produtos de ponta a ponta, implantados em um servidor que configurei e mantenho.",
           "highlights": [
             "<b>Exocortex</b>: estação de trabalho local com backend Rust (axum, tokio, PostgreSQL embarcado) e frontend React/TypeScript. Migrei o backend de Python para Rust validando com testes diferenciais, fuzzing do contrato OpenAPI, testes de carga e Playwright na CI.",
-            "<b>Second Brain</b>: plataforma auto-hospedada de projetos e conhecimento com API Rust, PostgreSQL como fonte da verdade, réplica local com fila de sincronização e operações assinadas com Ed25519.",
+            "<b>Second Brain</b> (inativo): plataforma auto-hospedada de projetos e conhecimento com API Rust, PostgreSQL como fonte da verdade, réplica local com fila de sincronização e operações assinadas com Ed25519.",
             "<b>Servidor próprio</b> com Proxmox, Docker, Nginx, Cloudflare Tunnel/Access e monitoramento com Zabbix e Grafana, hospedando minhas aplicações em produção.",
             "Fundei o <b>RDX Entertainment</b>, estúdio indie: Hackaton (Rust, React, PostgreSQL, em três idiomas) e Gardenia Z (Godot)."
           ]
@@ -77,7 +77,7 @@
           "summary": "I build and run my own products end to end, deployed on a server I configured and maintain.",
           "highlights": [
             "<b>Exocortex</b>: a local workstation with a Rust backend (axum, tokio, embedded PostgreSQL) and a React/TypeScript frontend. Migrated the backend from Python to Rust, verified with differential tests, OpenAPI contract fuzzing, load tests and Playwright in CI.",
-            "<b>Second Brain</b>: a self-hosted projects and knowledge platform with a Rust API, PostgreSQL as source of truth, a local replica with a sync queue and Ed25519-signed operations.",
+            "<b>Second Brain</b> (inactive): a self-hosted projects and knowledge platform with a Rust API, PostgreSQL as source of truth, a local replica with a sync queue and Ed25519-signed operations.",
             "<b>Own server</b> with Proxmox, Docker, Nginx, Cloudflare Tunnel/Access and Zabbix/Grafana monitoring, hosting my production apps.",
             "Founded <b>RDX Entertainment</b>, an indie studio: Hackaton (Rust, React, PostgreSQL, in three languages) and Gardenia Z (Godot)."
           ]
