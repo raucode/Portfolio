@@ -182,7 +182,7 @@ html, body { overflow-x: clip; }
 
 /* ---------- Cards: smoothed tilt + glare ---------- */
 .projects-grid, .stack-grid { perspective: 1200px; }
-.fx .project.settled,
+.fx .project.settled { transform: perspective(1000px) translateX(var(--tpx, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)); }
 .fx .stack-item.settled { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .fx .project, .fx .stack-item { position: relative; }
 .fx .project::after,
@@ -198,7 +198,8 @@ html, body { overflow-x: clip; }
   transition: opacity .35s;
 }
 .fx .glare-on::after { opacity: 1; }
-.fx .project:hover { translate: 0 -6px; border-color: var(--accent); box-shadow: 0 30px 60px #0008, 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+/* The card under the cursor stays put (only highlights); its neighbours move. */
+.fx .project:hover { border-color: var(--accent); box-shadow: 0 30px 60px #0008, 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
 .fx .stack-item:hover { border-color: var(--accent); }
 .fx .project-preview img { scale: 1.1; transition: transform .35s; }
 

@@ -123,8 +123,9 @@ export function useMotionFx(deps = []) {
 
     const pointer = { x: -100, y: -100, inside: false };
     const hero3d = { x: 0, y: 0 };
-    const tilts = new Map(); // element -> { x, y, tx, ty }
-    let hovered = null, navHover = null, lastY = window.scrollY, velocity = 0, raf = 0, tick = 0;
+    const tilts = new Map(); // element -> { x, y, p, tx, ty, tp } (rotations + sideways push)
+    const driven = new Set(); // elements the pointer is currently moving
+    let navHover = null, lastY = window.scrollY, velocity = 0, raf = 0, tick = 0;
 
     const placeIndicator = (link) => {
       if (!nav) return;
@@ -190,13 +191,16 @@ export function useMotionFx(deps = []) {
       });
 
       // Card tilt, smoothed in JS (no CSS transition → no glitch on fast moves).
+      // Elements not driven by the current pointer ease back to rest.
       tilts.forEach((state, el) => {
-        if (el !== hovered) { state.tx = 0; state.ty = 0; }
-        state.x = lerp(state.x, state.tx, 0.14); state.y = lerp(state.y, state.ty, 0.14);
+        if (!driven.has(el)) { state.tx = 0; state.ty = 0; state.tp = 0; }
+        state.x = lerp(state.x, state.tx, 0.12); state.y = lerp(state.y, state.ty, 0.12); state.p = lerp(state.p, state.tp, 0.12);
         el.style.setProperty("--rx", `${state.x.toFixed(2)}deg`);
         el.style.setProperty("--ry", `${state.y.toFixed(2)}deg`);
-        if (el !== hovered && Math.abs(state.x) < 0.02 && Math.abs(state.y) < 0.02) {
-          el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
+        el.style.setProperty("--tpx", `${state.p.toFixed(2)}px`);
+        el.style.setProperty("--sc", (1 - Math.min(Math.abs(state.p), 14) * 0.0022).toFixed(4));
+        if (!driven.has(el) && Math.abs(state.x) < 0.02 && Math.abs(state.y) < 0.02 && Math.abs(state.p) < 0.05) {
+          ["--rx", "--ry", "--tpx", "--sc"].forEach((v) => el.style.removeProperty(v));
           tilts.delete(el);
         }
       });
@@ -232,20 +236,37 @@ export function useMotionFx(deps = []) {
     const onPointer = (event) => {
       pointer.x = event.clientX; pointer.y = event.clientY; pointer.inside = true;
       const card = fine ? event.target.closest?.(TILT) : null;
-      hovered = card || null;
+      driven.clear();
       if (card) {
         const rect = card.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width - 0.5, py = (event.clientY - rect.top) / rect.height - 0.5;
-        const state = tilts.get(card) || { x: 0, y: 0, tx: 0, ty: 0 };
-        state.tx = -py * 12; state.ty = px * 14;
-        tilts.set(card, state);
+        const drive = (el, tx, ty, tp) => {
+          const state = tilts.get(el) || { x: 0, y: 0, p: 0, tx: 0, ty: 0, tp: 0 };
+          Object.assign(state, { tx, ty, tp });
+          tilts.set(el, state);
+          driven.add(el);
+        };
+        if (card.matches(".project")) {
+          // Project cards: the one under the cursor stays still; its neighbours
+          // in the same row lean away from it and follow the pointer.
+          const cx = rect.left + rect.width / 2;
+          [...card.parentElement.children].forEach((sib) => {
+            if (sib === card || !sib.matches(".project")) return;
+            const r = sib.getBoundingClientRect();
+            if (Math.abs(r.top - rect.top) > rect.height * 0.5) return; // other rows stay put
+            const dir = Math.sign(r.left + r.width / 2 - cx);
+            drive(sib, -py * 6, dir * 9 + px * 8, dir * 12);
+          });
+        } else {
+          drive(card, -py * 12, px * 14, 0);
+        }
         card.style.setProperty("--mx", `${((px + 0.5) * 100).toFixed(1)}%`);
         card.style.setProperty("--my", `${((py + 0.5) * 100).toFixed(1)}%`);
       }
       document.querySelectorAll(".glare-on").forEach((el) => { if (el !== card) el.classList.remove("glare-on"); });
       if (card) card.classList.add("glare-on");
     };
-    const onLeave = () => { pointer.inside = false; hovered = null; document.querySelectorAll(".glare-on").forEach((el) => el.classList.remove("glare-on")); };
+    const onLeave = () => { pointer.inside = false; driven.clear(); document.querySelectorAll(".glare-on").forEach((el) => el.classList.remove("glare-on")); };
     const onNavOver = (event) => {
       const link = event.target.closest?.(".nav a");
       if (!link) return;
