@@ -1,11 +1,12 @@
 # Portfolio deployment destination
 
-Raul approved the React redesign and requested compilation/deployment to `main-server` on 2026-10-10.
+The live site runs on Raúl's VPS, **rauserver** (it moved off `main-server`).
 
 - Work in this checkout. Serve only the compiled `dist/`.
-- Destination: `/home/raul/portfolio`, SSH alias `main-server`.
-- Docker Compose project: `raul-portfolio`; service: `web`.
-- Origin: `http://192.168.18.10:8102`; local origin: `http://127.0.0.1:8102`.
+- SSH alias: `rauserver` on the work PC, `rau-server` on the home PC (same host).
+- Destination: `/srv/rauserver/apps/portfolio/despliegue`; server map in `/srv/rauserver/MAPA.md`.
+- Docker Compose project: `raul-portfolio`; service: `web`; origin `http://127.0.0.1:8102` (server-local only).
+- Public: `https://www.raulabz.online`, via the host Nginx site `/etc/nginx/sites-available/portfolio-publico`.
 - Follow `deployment/README.md` for backup, deployment, checks and rollback.
 - Preserve ES/EN/PT, the three featured projects and expanded catalog, and the React resume route.
-- Keep DNS/tunnel work separate from an origin deployment. Do not claim `www.raulabz.online` works until it is verified over HTTPS.
+- Do not claim `www.raulabz.online` works until it is verified over HTTPS.

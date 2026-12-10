@@ -2,7 +2,7 @@ name: raul-portfolio
 
 services:
   web:
-    # Reuse the Nginx image already present on main-server, pinned by digest.
+    # Nginx image pinned by digest (same one rauserver runs).
     image: nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
     entrypoint: ["nginx", "-g", "daemon off;"]
     user: "101:101"
@@ -11,7 +11,7 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     ports:
-      - "192.168.18.10:8102:8080"
+      # Server-local only; the host Nginx publishes it over HTTPS.
       - "127.0.0.1:8102:8080"
     volumes:
       - ./dist:/usr/share/nginx/html:ro

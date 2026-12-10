@@ -1,31 +1,56 @@
-# Main-server hosting
+# Hosting on rauserver
 
-- Application: `/home/raul/portfolio` on SSH alias `main-server`.
+- Host: Raúl's VPS. SSH alias `rauserver` on the work PC, `rau-server` on the home PC. The examples below use `rauserver`; swap the alias on the home PC.
+- Application: `/srv/rauserver/apps/portfolio/despliegue` (`dist/`, `compose.yaml`, `deployment/nginx.conf`).
+- Notes: `/srv/rauserver/apps/portfolio/README.md` records the deployed revision; `/srv/rauserver/MAPA.md` maps the server.
 - Compose project: `raul-portfolio`; service: `web`.
-- LAN origin: `http://192.168.18.10:8102`.
-- Server-local origin: `http://127.0.0.1:8102`.
+- Server-local origin: `http://127.0.0.1:8102`. Public: `https://www.raulabz.online` through the host Nginx site `/etc/nginx/sites-available/portfolio-publico`.
 - Health: `/healthz`; React resume: `/resume`.
 
-Nginx serves the compiled React output only. The container reuses the existing Nginx image pinned by digest, runs as UID 101, mounts files read-only and restarts with Docker. No application data or secrets are needed. React routes fall back to `index.html`; missing bundles and hidden files return 404.
+Nginx serves the compiled React output only. The container mounts `dist/` and `nginx.conf` read-only and restarts with Docker. No application data or secrets are needed. React routes fall back to `index.html`; missing bundles and hidden files return 404.
+
+The server's `compose.yaml` is adapted to that host and differs from the one in this repo: do not overwrite it. A normal release only replaces `dist/`.
 
 ## Build and release
 
-Build using the repository's development instructions. The release contains `dist/`, `compose.yaml` and `deployment/nginx.conf`. Upload to a unique staging directory on `main-server`, verify the archive SHA256, then prepare `/home/raul/portfolio`.
-
-Before updating an existing deployment, archive its `dist/`, `compose.yaml` and `deployment/` into `/home/raul/backups/portfolio/<timestamp>.tar.gz`. Preserve prior release files. Replace only this application's files and run:
+Build using the repository's development instructions, then package `dist/`:
 
 ```sh
-ssh main-server 'cd /home/raul/portfolio && docker compose up -d --wait --wait-timeout 60'
-ssh main-server 'curl -fsS http://127.0.0.1:8102/healthz'
-ssh main-server 'cd /home/raul/portfolio && docker compose ps'
+tar -czf portfolio-dist.tar.gz -C dist .
+sha256sum portfolio-dist.tar.gz
 ```
 
-Verify `/`, `/resume`, the JavaScript/CSS bundles, images, `robots.txt` and `sitemap.xml`. Confirm `/.git/config` and missing assets return 404. Check the browser's three featured cards, “View more”, ES/EN/PT, Codex/Claude and resume navigation.
+Upload to a unique staging directory and verify the checksum there:
 
-## Custom domain
+```sh
+ssh rauserver 'mkdir -p /tmp/portfolio-release-<ts>'
+scp portfolio-dist.tar.gz rauserver:/tmp/portfolio-release-<ts>/dist.tar.gz
+ssh rauserver 'cd /tmp/portfolio-release-<ts> && echo "<sha256>  dist.tar.gz" | sha256sum -c -'
+```
 
-The deployment prepares an HTTP origin for the existing Cloudflare tunnel. Route `www.raulabz.online` to **HTTP `192.168.18.10:8102`** (or `localhost:8102` if the connector runs on `main-server`). HTTPS is provided by the tunnel's public edge. DNS/tunnel configuration is not part of the initial origin deployment.
+Back up the current deployment, then replace the **contents** of `dist/`. Keep the directory itself: the container bind-mounts it, so swapping or renaming the directory would leave Nginx serving the old one.
+
+```sh
+ssh rauserver '
+  set -e
+  ts=<ts>; stage=/tmp/portfolio-release-$ts
+  mkdir -p /srv/rauserver/backups/portfolio
+  tar -czf /srv/rauserver/backups/portfolio/$ts.tar.gz -C /srv/rauserver/apps/portfolio despliegue README.md
+  mkdir -p $stage/new && tar -xzf $stage/dist.tar.gz -C $stage/new && chmod -R a+rX $stage/new
+  rsync -a --delete $stage/new/ /srv/rauserver/apps/portfolio/despliegue/dist/
+  rm -rf $stage
+'
+```
+
+Update the revision line in `/srv/rauserver/apps/portfolio/README.md`. No restart is needed. Check:
+
+```sh
+ssh rauserver 'cd /srv/rauserver/apps/portfolio/despliegue && docker compose ps'
+ssh rauserver 'curl -fsS http://127.0.0.1:8102/healthz'
+```
+
+Verify over HTTPS: `/`, `/resume`, the JavaScript/CSS bundles, images, `robots.txt` and `sitemap.xml`. Confirm `/.git/config` and missing assets return 404. Check the browser's three featured cards, "View more", ES/EN/PT and resume navigation.
 
 ## Rollback
 
-Stop only this application with `docker compose down` in `/home/raul/portfolio`. Restore the prior archive into that directory and run `docker compose up -d --wait`. For the initial release, stopping this Compose project leaves its files in place and affects no other services. Do not remove shared Docker images.
+Restore the latest archive from `/srv/rauserver/backups/portfolio/` over `/srv/rauserver/apps/portfolio` (it contains `despliegue/` and `README.md`), or rsync its `despliegue/dist/` back into the live `dist/`. Run `docker compose up -d --wait` in the deploy directory only if `compose.yaml` or `nginx.conf` changed. Do not remove shared Docker images or touch other apps on the host.

@@ -33,13 +33,13 @@ The file opens directly without a server. It uses an in-memory router on `file:/
 - `src/styles/portfolio.css`: the selected dark technical design.
 - [Project evidence and curation](docs/PROJECTS.md).
 
-## Main-server hosting
+## Hosting
 
-Deployment target: `/home/raul/portfolio` on `main-server`, served at `http://192.168.18.10:8102`. See [deployment instructions](deployment/README.md).
+Deployment target: `/srv/rauserver/apps/portfolio/despliegue` on rauserver (SSH alias `rauserver` on the work PC, `rau-server` on the home PC), origin `http://127.0.0.1:8102`. See [deployment instructions](deployment/README.md).
 
 ## Domain
 
-Canonical URL, sitemap and metadata target `https://www.raulabz.online/`. Public HTTPS at `https://www.raulabz.online/` was verified on 2026-10-10 after Raul connected the domain. The origin remains `http://192.168.18.10:8102` on `main-server`.
+Canonical URL, sitemap and metadata target `https://www.raulabz.online/`, published over HTTPS by the host Nginx on rauserver. Last verified on 2026-12-09 (revision d34e241).
 
 ## Verification
 
