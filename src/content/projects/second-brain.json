@@ -1,8 +1,8 @@
 {
   "slug": "second-brain",
   "featured": false,
-  "visible": true,
-  "includeInCv": true,
+  "visible": false,
+  "includeInCv": false,
   "order": 3.5,
   "access": "private",
   "stack": [

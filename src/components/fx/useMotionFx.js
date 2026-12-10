@@ -215,10 +215,15 @@ export function useMotionFx(deps = []) {
       // Magnetic buttons.
       if (fine) {
         magnets.forEach((m) => {
+          // Measure the resting position (minus our own offset) so the pull
+          // never feeds back, and only react while the pointer is on the
+          // button itself: neighbours must never slide over each other.
           const rect = m.el.getBoundingClientRect();
-          const dx = pointer.x - (rect.left + rect.width / 2), dy = pointer.y - (rect.top + rect.height / 2);
-          const near = Math.hypot(dx, dy) < Math.max(rect.width, rect.height) * 0.9;
-          m.x = lerp(m.x, near ? dx * 0.28 : 0, 0.18); m.y = lerp(m.y, near ? dy * 0.38 : 0, 0.18);
+          const left = rect.left - m.x, top = rect.top - m.y, pad = 4;
+          const near = pointer.x >= left - pad && pointer.x <= left + rect.width + pad && pointer.y >= top - pad && pointer.y <= top + rect.height + pad;
+          const dx = pointer.x - (left + rect.width / 2), dy = pointer.y - (top + rect.height / 2);
+          const tx = near ? clamp(dx * 0.18, -6, 6) : 0, ty = near ? clamp(dy * 0.25, -5, 5) : 0;
+          m.x = lerp(m.x, tx, 0.18); m.y = lerp(m.y, ty, 0.18);
           m.el.style.translate = `${m.x.toFixed(2)}px ${m.y.toFixed(2)}px`;
         });
       }
