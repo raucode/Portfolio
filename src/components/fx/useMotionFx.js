@@ -30,7 +30,8 @@ const busy = new WeakSet();
 // Scrambles one text node and resolves it left to right. It mutates the node
 // React owns and restores the same text; if React changes the text meanwhile
 // (language switch), it stops and leaves React's value.
-function scrambleNode(node, total = 12) {
+// `total` frames of 32ms each: 20 ≈ 0.65s (nav hover), 42 ≈ 1.35s (titles).
+function scrambleNode(node, total = 20) {
   if (busy.has(node)) return;
   const label = node.nodeValue;
   if (!label || !label.trim()) return;
@@ -59,7 +60,7 @@ function scramble(link) {
 }
 
 function decodeBlock(el, delay) {
-  setTimeout(() => el.querySelectorAll(DECODE).forEach((t) => scrambleText(t, 16)), delay);
+  setTimeout(() => el.querySelectorAll(DECODE).forEach((t) => scrambleText(t, 42)), delay);
 }
 
 export function useMotionFx(deps = []) {
@@ -119,7 +120,7 @@ export function useMotionFx(deps = []) {
     const portrait = document.querySelector(".portrait-panel");
 
     // Hero labels decode on load, alongside the headline flip.
-    const heroDecode = setTimeout(() => document.querySelectorAll(".hero-copy .eyebrow, .portrait-label, .portrait-caption strong").forEach((t) => scrambleText(t, 18)), 250);
+    const heroDecode = setTimeout(() => document.querySelectorAll(".hero-copy .eyebrow, .portrait-label, .portrait-caption strong").forEach((t) => scrambleText(t, 45)), 250);
 
     const pointer = { x: -100, y: -100, inside: false };
     const hero3d = { x: 0, y: 0 };
